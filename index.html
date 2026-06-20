@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle do Goleiro</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="dashboard">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">Painel do goleiro</p>
+        <h1>Controle do Goleiro</h1>
+        <p class="subtitle">Registre partidas, acompanhe defesas e gols sofridos, desbloqueie conquistas e visualize gráficos.</p>
+      </div>
+    </header>
+
+    <section class="top-grid">
+      <div class="profile-card card-panel">
+        <div class="profile-details">
+          <p class="eyebrow">Perfil</p>
+          <h2 id="profileName">Goleiro Anônimo</h2>
+          <p id="profileTeam">Time: —</p>
+          <p id="profileNumber">Camisa: —</p>
+          <p id="profilePosition">Posição: —</p>
+          <div class="profile-stats">
+            <div>
+              <strong id="profileMatches">0</strong>
+              <span>partidas</span>
+            </div>
+            <div>
+              <strong id="profileCleanSheets">0</strong>
+              <span>clean sheets</span>
+            </div>
+            <div>
+              <strong id="profileAverage">0.0</strong>
+              <span>média</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-form card-panel">
+        <h2>Editar perfil</h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="profileNameInput">Nome</label>
+            <input type="text" id="profileNameInput" placeholder="Nome do goleiro" />
+          </div>
+          <div class="form-field">
+            <label for="teamInput">Time</label>
+            <input type="text" id="teamInput" placeholder="Time" />
+          </div>
+          <div class="form-field">
+            <label for="numberInput">Camisa</label>
+            <input type="number" id="numberInput" min="1" placeholder="1" />
+          </div>
+          <div class="form-field full">
+            <label for="positionInput">Posição</label>
+            <input type="text" id="positionInput" placeholder="Goleiro" />
+          </div>
+          <div class="form-field full">
+            <button type="button" id="saveProfileBtn">Salvar perfil</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-panel register-panel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Nova partida</p>
+          <h2>Registrar partida</h2>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="date">Data</label>
+          <input type="date" id="date" />
+        </div>
+        <div class="form-field">
+          <label for="result">Resultado</label>
+          <input type="text" id="result" placeholder="2x1" />
+        </div>
+        <div class="form-field">
+          <label for="championship">Campeonato</label>
+          <input type="text" id="championship" placeholder="Campeonato" />
+        </div>
+        <div class="form-field">
+          <label for="location">Local</label>
+          <input type="text" id="location" placeholder="Casa / Visitante" />
+        </div>
+        <div class="form-field">
+          <label for="opponent">Adversário</label>
+          <input type="text" id="opponent" placeholder="Nome do time" />
+        </div>
+        <div class="form-field">
+          <label for="saves">Defesas</label>
+          <input type="number" id="saves" min="0" placeholder="0" />
+        </div>
+        <div class="form-field">
+          <label for="goals">Gols sofridos</label>
+          <input type="number" id="goals" min="0" placeholder="0" />
+        </div>
+        <div class="form-field">
+          <label for="minutes">Minutos jogados</label>
+          <input type="number" id="minutes" min="0" placeholder="90" />
+        </div>
+        <div class="form-field">
+          <label for="rating">Nota do goleiro</label>
+          <input type="number" id="rating" min="0" max="10" step="0.1" placeholder="0-10" />
+        </div>
+        <div class="form-field full">
+          <button type="button" id="saveBtn">Salvar partida</button>
+        </div>
+        <div class="form-field full">
+          <button type="button" id="clearBtn" class="secondary">Limpar histórico</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-panel toolbar-panel">
+      <div class="filters">
+        <div class="filter-field">
+          <label for="searchOpponent">Buscar adversário</label>
+          <input type="text" id="searchOpponent" placeholder="Digite o nome do time" />
+        </div>
+        <div class="filter-field">
+          <label for="filterDateFrom">Data de</label>
+          <input type="date" id="filterDateFrom" />
+        </div>
+        <div class="filter-field">
+          <label for="filterDateTo">Até</label>
+          <input type="date" id="filterDateTo" />
+        </div>
+        <div class="filter-field">
+          <label for="sortOrder">Ordenar por</label>
+          <select id="sortOrder">
+            <option value="dateDesc">Mais recentes</option>
+            <option value="dateAsc">Mais antigos</option>
+            <option value="savesDesc">Mais defesas</option>
+            <option value="goalsAsc">Menos gols sofridos</option>
+            <option value="ratingDesc">Melhor nota</option>
+          </select>
+        </div>
+      </div>
+      <div class="export-buttons">
+        <button type="button" id="exportPdfBtn" class="secondary">Baixar PDF</button>
+        <button type="button" id="exportXlsxBtn" class="secondary">Baixar Excel</button>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <div class="summary-card">
+        <p>Total de partidas</p>
+        <strong id="summaryMatches">0</strong>
+      </div>
+      <div class="summary-card">
+        <p>Total de defesas</p>
+        <strong id="summarySaves">0</strong>
+      </div>
+      <div class="summary-card">
+        <p>Total de gols sofridos</p>
+        <strong id="summaryGoals">0</strong>
+      </div>
+      <div class="summary-card">
+        <p>Média de notas</p>
+        <strong id="summaryRating">0.0</strong>
+      </div>
+      <div class="summary-card">
+        <p>Jogos sem gol</p>
+        <strong id="summaryCleanSheets">0</strong>
+      </div>
+    </section>
+
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h3>Defesas por jogo</h3>
+        <div class="chart-frame"><canvas id="defenseChart" height="220"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Gols sofridos por jogo</h3>
+        <div class="chart-frame"><canvas id="goalsChart" height="220"></canvas></div>
+      </div>
+      <div class="chart-card wide-card">
+        <h3>Evolução da temporada</h3>
+        <div class="chart-frame"><canvas id="evolutionChart" height="240"></canvas></div>
+      </div>
+    </section>
+
+    <section class="history-section card-panel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Histórico</p>
+          <h2>Partidas registradas</h2>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Resultado</th>
+              <th>Campeonato</th>
+              <th>Local</th>
+              <th>Adversário</th>
+              <th>Defesas</th>
+              <th>Gols</th>
+              <th>Minutos</th>
+              <th>Nota</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="matchTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="achievements-section card-panel">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Conquistas</p>
+          <h2>Medalhas desbloqueadas</h2>
+        </div>
+      </div>
+      <div class="badges-grid">
+        <div class="badge" id="badgeFirstMatch">
+          <span class="badge-icon">🧤</span>
+          <div>
+            <strong>Primeira partida</strong>
+            <p>Registre sua primeira partida.</p>
+          </div>
+        </div>
+        <div class="badge" id="badgeWall">
+          <span class="badge-icon">🧱</span>
+          <div>
+            <strong>Muralha</strong>
+            <p>3 jogos sem sofrer gol.</p>
+          </div>
+        </div>
+        <div class="badge" id="badge100Saves">
+          <span class="badge-icon">🔥</span>
+          <div>
+            <strong>100 defesas</strong>
+            <p>Alcance 100 defesas no total.</p>
+          </div>
+        </div>
+        <div class="badge" id="badgeBestKeeper">
+          <span class="badge-icon">👑</span>
+          <div>
+            <strong>Melhor goleiro</strong>
+            <p>Nota média 8.0+.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
