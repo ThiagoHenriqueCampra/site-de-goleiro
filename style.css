@@ -114,9 +114,9 @@ body::before {
 
 .profile-card {
   display: grid;
-  grid-template-columns: 120px 1fr;
-  gap: 24px;
-  align-items: center;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
 }
 
 .profile-avatar {

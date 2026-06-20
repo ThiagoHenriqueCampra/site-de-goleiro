@@ -414,7 +414,11 @@ saveProfileBtn.addEventListener('click', () => {
     name: profileNameInput.value.trim() || 'Goleiro Anônimo',
     team: teamInput.value.trim() || '—',
     number: numberInput.value.trim() || '—',
-      position: positionInput.value.trim() || '—'
+    position: positionInput.value.trim() || '—'
+  };
+
+  saveProfile();
+  updateProfileDisplay();
 });
 
 searchOpponent.addEventListener('input', (event) => {
