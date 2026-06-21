@@ -126,16 +126,16 @@ function renderMatches() {
   filteredMatches.forEach((match) => {
     const row = document.createElement('tr');
     row.innerHTML = `
-      <td>${match.date}</td>
-      <td>${match.result}</td>
-      <td>${match.championship}</td>
-      <td>${match.location}</td>
-      <td>${match.opponent}</td>
-      <td>${match.saves}</td>
-      <td>${match.goals}</td>
-      <td>${match.minutes}</td>
-      <td>${match.rating.toFixed(1)}</td>
-      <td>
+      <td data-label="Data">${match.date}</td>
+      <td data-label="Resultado">${match.result}</td>
+      <td data-label="Campeonato">${match.championship}</td>
+      <td data-label="Local">${match.location}</td>
+      <td data-label="Adversário">${match.opponent}</td>
+      <td data-label="Defesas">${match.saves}</td>
+      <td data-label="Gols">${match.goals}</td>
+      <td data-label="Minutos">${match.minutes}</td>
+      <td data-label="Nota">${match.rating.toFixed(1)}</td>
+      <td data-label="Ações">
         <button class="action-btn delete-btn" onclick="deleteMatch(${match.id})">Excluir</button>
       </td>
     `;
@@ -353,6 +353,24 @@ function exportToXlsx() {
   XLSX.writeFile(workbook, 'relatorio-partidas.xlsx');
 }
 
+function showToast(message) {
+  const toastContainer = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.textContent = message;
+  toastContainer.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add('fade-out');
+    toast.addEventListener('animationend', () => toast.remove());
+  }, 2200);
+}
+
+function animateButton(button) {
+  button.classList.add('button-animate');
+  button.addEventListener('animationend', () => button.classList.remove('button-animate'), { once: true });
+}
+
 saveBtn.addEventListener('click', () => {
   const date = dateInput.value;
   const result = resultInput.value.trim();
@@ -389,6 +407,8 @@ saveBtn.addEventListener('click', () => {
   updateCharts();
   updateAchievements();
   resetForm();
+  animateButton(saveBtn);
+  showToast('Partida salva com sucesso!');
 });
 
 clearBtn.addEventListener('click', () => {
@@ -419,6 +439,8 @@ saveProfileBtn.addEventListener('click', () => {
 
   saveProfile();
   updateProfileDisplay();
+  animateButton(saveProfileBtn);
+  showToast('Perfil salvo com sucesso!');
 });
 
 searchOpponent.addEventListener('input', (event) => {
